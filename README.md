@@ -1,124 +1,141 @@
-# Veda AI - AI Assessment Intelligence Platform
+# Veda AI — AI Assessment Intelligence Platform
 
 [![Python](https://img.shields.io/badge/Python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.109+-green.svg)](https://fastapi.tiangolo.com/)
 [![Next.js](https://img.shields.io/badge/Next.js-14-black.svg)](https://nextjs.org/)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Veda AI is an AI-powered assessment intelligence platform that automates the extraction, mapping, and grading of student answer sheets against question papers. The system uses a combination of OCR, Vision Language Models (VLM), and semantic embeddings to accurately map student answers to questions and provide AI-powered grading with visual highlighting.
+Veda AI automates the extraction, mapping, and grading of student answer sheets against question papers. It combines OCR, Vision Language Models (VLM), and semantic embeddings to accurately map handwritten answers to questions and deliver AI-powered grading with visual highlighting on the original scanned sheet.
 
-## 🎯 Features
+---
 
-### Core Capabilities
-- **Question Paper Processing**: Extracts questions with structure, marks, types (MCQ, short/long answer, diagram, case study, internal choice)
-- **Answer Sheet Processing**: HTR (Handwritten Text Recognition) using Tesseract OCR + Nemotron VLM for handwriting recognition
-- **Intelligent Mapping**: Hybrid approach combining question-number matching, semantic embeddings, and spatial analysis
-- **Visual Highlighting**: Exact bounding box overlays on original answer-sheet PDF
-- **AI Grading**: Semantic grading with confidence scores and detailed feedback
-- **Multi-page Support**: Handles answers spanning multiple pages
+## Table of Contents
 
-### Technical Architecture
+- [Features](#-features)
+- [Architecture](#-architecture)
+- [Quick Start](#-quick-start)
+- [Environment Variables](#-environment-variables)
+- [Project Structure](#-project-structure)
+- [API Reference](#-api-reference)
+- [Processing Pipeline](#-processing-pipeline)
+- [Configuration](#-configuration)
+- [Testing](#-testing)
+- [Deployment](#-deployment)
+- [Monitoring](#-monitoring)
+- [Contributing](#-contributing)
+- [License](#-license)
+- [Acknowledgments](#-acknowledgments)
+
+---
+
+## ✨ Features
+
+| Capability | Description |
+|---|---|
+| **Question Paper Processing** | Extracts questions with structure, marks, and type (MCQ, short/long answer, diagram, case study, internal choice) |
+| **Answer Sheet Processing** | Handwritten Text Recognition (HTR) via Tesseract OCR + NVIDIA Nemotron VLM |
+| **Intelligent Mapping** | Hybrid engine combining question-number matching, semantic embeddings, and spatial layout analysis |
+| **Visual Highlighting** | Exact bounding-box overlays rendered on the original answer-sheet PDF |
+| **AI Grading** | Semantic grading with confidence scores and detailed, per-answer feedback |
+| **Multi-page Support** | Correctly handles answers that span multiple pages |
+
+## 🏗 Architecture
 
 ```
 ┌─────────────────┐     ┌──────────────────┐     ┌──────────────────┐
-│ Question Paper  │     │  Answer Sheet    │     │  AI Pipeline     │
+│ Question Paper  │     │  Answer Sheet    │     │                  │
 │    (PDF)        │     │     (PDF)        │     │                  │
-└────────┬────────┘     └────────┬─────────┘     └────────┬─────────┘
-         │                       │                        │
-         ▼                       ▼                        ▼
-┌─────────────────┐     ┌──────────────────┐     ┌──────────────────┐
-│ PDF Normalization│     │ PDF Normalization│     │                  │
-│ Layout Analysis  │     │ Layout Analysis  │     │                  │
-│ Text Extraction  │     │ OCR + VLM HTR    │     │                  │
-│ Question Seg.    │     │ Answer Detection │     │                  │
-└────────┬────────┘     └────────┬─────────┘     └────────┬─────────┘
-         │                       │                        │
-         └───────────────────────┼────────────────────────┘
-                                 │
-                                 ▼
-                    ┌──────────────────────┐
-                    │ Question-Answer      │
-                    │ Mapping Engine       │
-                    │ • Number Matching    │
-                    │ • Semantic Embeddings│
-                    │ • Spatial Analysis   │
-                    │ • VLM Verification   │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │ AI Grading Engine    │
-                    │ • Semantic Scoring   │
-                    │ • Feedback Generation│
-                    │ • Confidence Scoring │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │ Frontend Dashboard   │
-                    │ • Question Sidebar   │
-                    │ • PDF Viewer         │
-                    │ • BBox Highlighting  │
-                    │ • Grade Review       │
-                    └──────────────────────┘
+└────────┬────────┘     └────────┬─────────┘     └──────────────────┘
+         │                       │
+         ▼                       ▼
+┌─────────────────┐     ┌──────────────────┐
+│ PDF Normalization│     │ PDF Normalization│
+│ Layout Analysis  │     │ Layout Analysis  │
+│ Text Extraction  │     │ OCR + VLM (HTR)  │
+│ Question Seg.    │     │ Answer Detection │
+└────────┬────────┘     └────────┬─────────┘
+         │                       │
+         └───────────┬───────────┘
+                      ▼
+         ┌──────────────────────┐
+         │ Question–Answer      │
+         │ Mapping Engine       │
+         │ • Number matching    │
+         │ • Semantic embeddings│
+         │ • Spatial analysis   │
+         │ • VLM verification   │
+         └──────────┬───────────┘
+                     ▼
+         ┌──────────────────────┐
+         │ AI Grading Engine    │
+         │ • Semantic scoring   │
+         │ • Feedback generation│
+         │ • Confidence scoring │
+         └──────────┬───────────┘
+                     ▼
+         ┌──────────────────────┐
+         │ Frontend Dashboard   │
+         │ • Question sidebar   │
+         │ • PDF viewer         │
+         │ • BBox highlighting  │
+         │ • Grade review       │
+         └──────────────────────┘
 ```
 
 ## 🚀 Quick Start
 
 ### Prerequisites
+
 - Python 3.12+
 - Node.js 18+
 - Tesseract OCR
-- Poppler (for PDF processing)
+- Poppler (for PDF rendering)
 
-### Backend Setup
+### Backend
 
 ```bash
 cd backend
 
-# Create virtual environment
+# Create and activate a virtual environment
 python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
 
 # Install dependencies
 pip install -r requirements.txt
 
-# Install Tesseract OCR
-# Ubuntu: sudo apt-get install tesseract-ocr poppler-utils
-# macOS: brew install tesseract poppler
-# Windows: Download from https://github.com/UB-Mannheim/tesseract/wiki
+# Install Tesseract OCR + Poppler
+#   Ubuntu: sudo apt-get install tesseract-ocr poppler-utils
+#   macOS:  brew install tesseract poppler
+#   Windows: https://github.com/UB-Mannheim/tesseract/wiki
 
 # Configure environment
 cp .env.example .env
-# Edit .env with your API keys
+# then edit .env with your API keys
 
-# Start backend server
+# Run the API server
 python -m uvicorn app.main:app --reload --port 8002
 ```
 
-### Frontend Setup
+### Frontend
 
 ```bash
 cd frontend
-
-# Install dependencies
 npm install
-
-# Start development server
 npm run dev
 ```
 
-### Environment Variables
+The app will be available at `http://localhost:3000`, talking to the API at `http://localhost:8002`.
 
-Create `.env` files in both `backend/` and `frontend/`:
+## 🔐 Environment Variables
 
-**Backend (.env)**
+**`backend/.env`**
+
 ```env
-# API Configuration
+# API
 API_HOST=0.0.0.0
 API_PORT=8002
 
-# AI Services
+# AI services
 GROQ_API_KEY=your_groq_api_key
 NVIDIA_API_KEY=your_nvidia_api_key
 
@@ -135,7 +152,8 @@ EMBEDDING_PROVIDER=local
 EMBEDDING_MODEL=all-MiniLM-L6-v2
 ```
 
-**Frontend (.env.local)**
+**`frontend/.env.local`**
+
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:8002
 ```
@@ -146,88 +164,114 @@ NEXT_PUBLIC_API_URL=http://localhost:8002
 AI-Assessment-Extraction-and-Answer-Mapping/
 ├── backend/
 │   ├── app/
-│   │   ├── api/v1/endpoints/     # API endpoints
+│   │   ├── api/v1/endpoints/     # API route handlers
 │   │   ├── core/                 # Config, exceptions
-│   │   ├── domain/               # Domain models
-│   │   ├── models/               # Pydantic schemas
+│   │   ├── domain/                # Domain models
+│   │   ├── models/                # Pydantic schemas
 │   │   ├── pipelines/            # Processing pipelines
-│   │   ├── providers/            # External providers (OCR, PDF)
+│   │   ├── providers/            # External providers (OCR, PDF, VLM)
 │   │   ├── repositories/         # Data persistence
-│   │   ├── schemas/              # Pydantic models
-│   │   ├── services/             # Business logic
-│   │   ├── storage/              # File storage
-│   │   └── utils/                # Utilities
-│   ├── tests/                    # Test suite
+│   │   ├── schemas/               # Pydantic models
+│   │   ├── services/              # Business logic
+│   │   ├── storage/                # File storage
+│   │   └── utils/                  # Utilities
+│   ├── tests/                     # Test suite
 │   ├── requirements.txt
 │   └── .env
 ├── frontend/
-│   ├── app/                      # Next.js App Router
-│   ├── components/               # React components
-│   │   ├── assessment/           # Assessment views
-│   │   ├── layout/               # Layout components
-│   │   └── ui/                   # Shadcn/UI components
-│   ├── lib/                      # Utilities & API client
-│   ├── types/                    # TypeScript types
+│   ├── app/                       # Next.js App Router
+│   ├── components/
+│   │   ├── assessment/            # Assessment views
+│   │   ├── layout/                 # Layout components
+│   │   └── ui/                     # Shadcn/UI components
+│   ├── lib/                        # Utilities & API client
+│   ├── types/                      # TypeScript types
 │   └── .env.local
 └── docker-compose.yml
 ```
 
-## 🔧 API Endpoints
+## 🔧 API Reference
 
 ### Assessment Management
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/v1/assessments` | Create new assessment |
-| GET | `/api/v1/assessments/{id}` | Get assessment details |
-| GET | `/api/v1/assessments/{id}/status` | Get processing status |
-| POST | `/api/v1/assessments/{id}/process` | Start processing |
-| GET | `/api/v1/assessments/{id}/questions` | Get extracted questions |
-| GET | `/api/v1/assessments/{id}/answers` | Get extracted answers |
-| GET | `/api/v1/assessments/{id}/mappings` | Get question-answer mappings |
-| GET | `/api/v1/assessments/{id}/visual-regions` | Get highlight regions |
-| GET | `/api/v1/assessments/{id}/grade` | Get grading results |
-| GET | `/api/v1/assessments/{id}/answer-sheet/pdf` | Stream answer sheet PDF |
 
-### Processing Pipeline Stages
-1. **Upload** - PDF validation and storage
-2. **Classification** - Document type detection
-3. **Normalization** - PDF rendering to images
-3. **Layout Analysis** - Block detection, text/visual separation
-4. **Text Normalization** - OCR correction, line joining
-5. **Structural Extraction** - Question segmentation, hierarchy
-6. **AI Validation** - Rule-based confidence scoring
-7. **Visual Analysis** - Diagram/label detection via VLM
-8. **Answer Sheet Normalization** - Answer sheet processing
-9. **Answer Extraction** - HTR + block-based extraction
-10. **Answer Mapping** - Number matching + semantic + spatial
-11. **Answer Generation** - AI reference answers
-12. **Grading** - Semantic grading with feedback
-13. **Finalization** - Visual regions, persistence
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/v1/assessments` | Create a new assessment |
+| `GET` | `/api/v1/assessments/{id}` | Get assessment details |
+| `GET` | `/api/v1/assessments/{id}/status` | Get processing status |
+| `POST` | `/api/v1/assessments/{id}/process` | Start processing |
+| `GET` | `/api/v1/assessments/{id}/questions` | Get extracted questions |
+| `GET` | `/api/v1/assessments/{id}/answers` | Get extracted answers |
+| `GET` | `/api/v1/assessments/{id}/mappings` | Get question–answer mappings |
+| `GET` | `/api/v1/assessments/{id}/visual-regions` | Get highlight regions |
+| `GET` | `/api/v1/assessments/{id}/grade` | Get grading results |
+| `GET` | `/api/v1/assessments/{id}/answer-sheet/pdf` | Stream the answer-sheet PDF |
+
+## ⚙️ Processing Pipeline
+
+1. **Upload** — PDF validation and storage
+2. **Classification** — Document type detection
+3. **Normalization** — PDF rendering to images
+4. **Layout Analysis** — Block detection, text/visual separation
+5. **Text Normalization** — OCR correction, line joining
+6. **Structural Extraction** — Question segmentation and hierarchy
+7. **AI Validation** — Rule-based confidence scoring
+8. **Visual Analysis** — Diagram/label detection via VLM
+9. **Answer Sheet Normalization** — Answer sheet preprocessing
+10. **Answer Extraction** — HTR + block-based extraction
+11. **Answer Mapping** — Number matching + semantic + spatial fusion
+12. **Answer Generation** — AI-generated reference answers
+13. **Grading** — Semantic grading with feedback
+14. **Finalization** — Visual region generation and persistence
+
+## 🔑 Configuration
+
+### AI Service Providers
+
+| Provider | Models | Use Case |
+|---|---|---|
+| Groq | Llama-3, Mixtral | Grading, validation, answer generation |
+| NVIDIA Nemotron | Nemotron-3-Ultra | VLM for diagrams and handwriting |
+| Sentence Transformers (local) | all-MiniLM-L6-v2 | Semantic embeddings |
+| Tesseract | — | OCR fallback |
+
+### Processing Settings
+
+`app/core/config.py`:
+
+```python
+MAX_CONCURRENT_PROCESSING = 2      # Parallel assessment jobs
+PAGE_RENDER_DPI = 200               # PDF → image render resolution
+OCR_MIN_CONFIDENCE = 50             # Minimum Tesseract confidence threshold
+AI_VALIDATION_ENABLED = False       # Enable rule-based AI validation (set True in production)
+```
 
 ## 🧪 Testing
 
 ```bash
-# Backend tests
+# Backend
 cd backend
 pytest tests/ -v
 
-# Frontend tests
+# Frontend
 cd frontend
 npm test
 
-# Full pipeline test
+# End-to-end pipeline test
 cd backend
 python test_pipeline.py
 ```
 
 ## 📦 Deployment
 
-### Docker (Recommended)
+### Docker (recommended)
+
 ```bash
 docker-compose up -d
 ```
 
-### Manual Production
+### Manual
+
 ```bash
 # Backend
 cd backend
@@ -240,59 +284,39 @@ npm run build
 npm start
 ```
 
-## 🔑 Configuration
-
-### AI Service Providers
-| Provider | Models | Use Case |
-|----------|--------|----------|
-| Groq | Llama-3, Mixtral | Grading, validation, answer generation |
-| NVIDIA Nemotron | Nemotron-3-Ultra | VLM for diagrams, handwriting |
-| Local (Sentence Transformers) | all-MiniLM-L6-v2 | Semantic embeddings |
-| Tesseract | - | OCR fallback |
-
-### Processing Configuration
-```python
-# In app/core/config.py
-MAX_CONCURRENT_PROCESSING = 2
-PAGE_RENDER_DPI = 200
-OCR_MIN_CONFIDENCE = 50
-AI_VALIDATION_ENABLED = False  # Set True for production
-MAX_CONCURRENT_PROCESSING = 2
-```
-
 ## 📊 Monitoring
 
-- **Health Check**: `GET /health`
-- **Job Stats**: `GET /api/v1/jobs/stats/overview`
-- **Processing Logs**: Structured JSON logs via stdout
+- **Health check** — `GET /health`
+- **Job stats** — `GET /api/v1/jobs/stats/overview`
+- **Logs** — structured JSON logs via stdout
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create feature branch: `git checkout -b feature/amazing-feature`
-2. Commit changes: `git commit -m 'Add amazing feature'`
-3. Push to branch: `git push origin feature/amazing-feature`
-3. Open Pull Request
+2. Create a feature branch: `git checkout -b feature/amazing-feature`
+3. Commit your changes: `git commit -m 'feat: add amazing feature'`
+4. Push the branch: `git push origin feature/amazing-feature`
+5. Open a Pull Request
 
 ### Code Style
-- **Backend**: Black, isort, mypy
-- **Frontend**: ESLint, Prettier, TypeScript strict mode
-- **Commits**: Conventional commits
+
+- **Backend** — Black, isort, mypy
+- **Frontend** — ESLint, Prettier, TypeScript strict mode
+- **Commits** — [Conventional Commits](https://www.conventionalcommits.org/)
 
 ## 📄 License
 
-MIT License - see [LICENSE](LICENSE) for details.
+Released under the [MIT License](LICENSE).
 
 ## 🙏 Acknowledgments
 
-- [Groq](https://groq.com/) for LLM inference
-- [NVIDIA Nemotron](https://www.nvidia.com/en-us/ai-data-science/) for VLM
-- [Sentence Transformers](https://www.sbert.net/) for embeddings
-- [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) for OCR
-- [PyMuPDF](https://pymupdf.readthedocs.io/) for PDF processing
-- [Next.js](https://nextjs.org/) + [Shadcn/UI](https://ui.shadcn.com/) for frontend
+- [Groq](https://groq.com/) — LLM inference
+- [NVIDIA Nemotron](https://www.nvidia.com/en-us/ai-data-science/) — Vision Language Model
+- [Sentence Transformers](https://www.sbert.net/) — Semantic embeddings
+- [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) — OCR engine
+- [PyMuPDF](https://pymupdf.readthedocs.io/) — PDF processing
+- [Next.js](https://nextjs.org/) + [Shadcn/UI](https://ui.shadcn.com/) — Frontend framework
 
 ---
 
-**Built with ❤️ for educators and students everywhere.**#   A I - A s s e s s m e n t - I n t e l l i g e n c e - P l a t f o r m  
- 
+**Built with ❤️ for educators and students everywhere.**
