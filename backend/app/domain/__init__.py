@@ -1,0 +1,50 @@
+from app.domain.unified_document import (
+    UnifiedDocument,
+    PageContent,
+    DocumentBlock,
+    VisualElement,
+    BoundingBox,
+    BlockType,
+    DocumentType,
+    ExtractionStrategy,
+    DocumentClassificationResult,
+)
+from app.domain.hierarchical_question import (
+    HierarchicalQuestion,
+    QuestionType,
+    QuestionOption,
+    SubQuestion,
+    AlternativeQuestion,
+    SharedContext,
+    VisualReference,
+    AssessmentStructure,
+    QuestionStatus,
+    ConfidenceLevel,
+)
+from app.domain.document import Document, DocumentPage
+from app.domain.enums import ProcessingStatus
+
+__all__ = [
+    "UnifiedDocument",
+    "PageContent",
+    "DocumentBlock",
+    "VisualElement",
+    "BoundingBox",
+    "BlockType",
+    "DocumentType",
+    "ExtractionStrategy",
+    "DocumentClassificationResult",
+    "HierarchicalQuestion",
+    "QuestionType",
+    "QuestionOption",
+    "SubQuestion",
+    "AlternativeQuestion",
+    "SharedContext",
+    "VisualReference",
+    "AssessmentStructure",
+    "QuestionStatus",
+    "ConfidenceLevel",
+    "Document",
+    "DocumentPage",
+    "ProcessingStatus",
+]

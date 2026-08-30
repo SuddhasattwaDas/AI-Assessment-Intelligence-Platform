@@ -1,0 +1,130 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.local
+.env.production
+.env.development
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads and storage
+uploads/
+storage/
+data/
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Node modules
+node_modules/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# IDE specific
+.project
+.classpath
+.settings/
+*.iml
+
+# Frontend specific
+frontend/.next/
+frontend/out/
+frontend/.next/
+
+# Python specific
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# IDE/Editor
+.cursor/
+.vscode/
+*.code-workspace
+
+# Secrets
+*.key
+*.pem
+*.crt
+.secret
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Model files
+*.onnx
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Large files
+*.zip
+*.tar.gz
+*.rar
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Documentation build
+docs/_build/
+
+# Frontend specific
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+frontend/.turbo/
+frontend/.vercel/
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
